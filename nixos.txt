@@ -1,0 +1,140 @@
+{ config, pkgs, lib, ... }:
+
+{
+  imports = [ ./hardware-configuration.nix ];
+
+  system.stateVersion = "26.05";
+
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernelParams = [ "quiet" "loglevel=3" ];
+
+  networking.hostName = "loq";
+  networking.networkmanager.enable = true;
+
+  time.timeZone = "Asia/Kolkata";
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  nixpkgs.config.allowUnfree = true;
+
+  nix.settings.auto-optimise-store = true;
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 3d";
+  };
+
+  documentation.enable = false;
+
+  programs.niri.enable = true;
+
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
+  programs.dconf = {
+    enable = true;
+    profiles.user.databases = [{
+      settings."org/gnome/desktop/interface" = {
+        color-scheme = "prefer-dark";
+        gtk-theme = "Dracula";
+        icon-theme = "Papirus-Dark";
+        cursor-theme = "Bibata-Modern-Ice";
+        cursor-size = lib.gvariant.mkInt32 24;
+      };
+    }];
+  };
+
+  security.pam.services.hyprlock = { };
+
+  fonts = {
+    packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+    fontconfig.defaultFonts.monospace = [ "JetBrainsMono Nerd Font" ];
+  };
+
+  services.xserver.videoDrivers = [ "nvidia" ];
+
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+    extraPackages = with pkgs; [
+      intel-media-driver 
+    ];
+  };
+
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = true;
+    powerManagement.finegrained = true;
+    open = true;
+    nvidiaSettings = false;
+    prime = {
+      offload.enable = true;
+      offload.enableOffloadCmd = true;
+      intelBusId = "PCI:0:2:0";
+      nvidiaBusId = "PCI:1:0:0";
+    };
+  };
+
+  hardware.bluetooth.enable = true;
+
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+  };
+
+  services.libinput.touchpad.tapping = true;
+  services.udev.packages = [ pkgs.brightnessctl ];
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
+  services.power-profiles-daemon.enable = true;
+
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend";
+    HandleLidSwitchDocked = "ignore";
+    HandleLidSwitchExternalPower = "ignore";
+  };
+
+  users.users.ps = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" "networkmanager" "video" "audio" ];
+  };
+
+  programs.nano.enable = false;
+  environment.variables = {
+    EDITOR = "micro";
+    VISUAL = "micro";
+    TERMINAL = "foot";
+  };
+  
+  environment.systemPackages = with pkgs; [
+    xwayland-satellite
+    waybar
+    awww
+    hyprlock
+    hypridle
+    mako
+    foot
+    fuzzel
+    wl-clipboard
+    wf-recorder
+    grim
+    slurp
+    brightnessctl
+    playerctl
+    libnotify
+    bibata-cursors
+    dracula-theme
+    papirus-icon-theme
+    pcmanfm
+    brave-origin
+    mpv
+    micro
+    git
+    gram
+    curl
+    fastfetch.minimal
+  ];
+}

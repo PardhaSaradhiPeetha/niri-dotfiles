@@ -1,0 +1,169 @@
+@define-color base     #181825;
+@define-color cell     #1e1e2e;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color crust    #11111b;
+@define-color text     #cdd6f4;
+@define-color muted    #6c7086;
+@define-color mauve    #cba6f7;
+@define-color blue     #89b4fa;
+@define-color red      #f38ba8;
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+/* common background bar for each group */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: @base;
+    border: 1px solid @surface0;
+    border-radius: 12px;
+    margin-top: 6px;
+    padding: 0 3px;
+}
+
+.modules-left  { margin-left: 10px; }
+.modules-right { margin-right: 10px; }
+
+/* every module is a rounded rectangle inside its bar */
+#custom-nixos,
+#workspaces,
+#cpu,
+#memory,
+#custom-gpu,
+#clock,
+#custom-usb,
+#network,
+#bluetooth,
+#pulseaudio,
+#pulseaudio.microphone,
+#backlight,
+#battery,
+#custom-power {
+    background: @cell;
+    border: 1px solid @surface0;
+    border-radius: 8px;
+    padding: 0 12px;
+    margin: 4px 3px;
+    min-height: 22px;
+    transition: all 200ms ease;
+}
+
+#custom-nixos:hover,
+#clock:hover,
+#custom-usb:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover {
+    background: @surface0;
+    border-color: @mauve;
+}
+
+/* colors */
+#custom-nixos          { color: @blue; font-size: 18px; padding: 0 14px; }
+#cpu                   { color: #fab387; }
+#memory                { color: #f5c2e7; }
+#custom-gpu            { color: @mauve; }
+#clock                 { color: @mauve; padding: 0 18px; }
+#custom-usb            { color: #94e2d5; }
+#network               { color: @blue; }
+#bluetooth             { color: #74c7ec; }
+#pulseaudio            { color: #a6e3a1; }
+#pulseaudio.microphone { color: #94e2d5; }
+#backlight             { color: #f9e2af; }
+#battery               { color: #a6e3a1; }
+#custom-power          { color: @red; padding: 0 14px; }
+
+/* workspaces: one cell holding small rounded buttons */
+#workspaces { padding: 0 3px; }
+
+#workspaces button {
+    background: transparent;
+    color: @muted;
+    padding: 0;
+    margin: 2px 2px;
+    min-width: 26px;
+    min-height: 18px;
+    border-radius: 6px;
+    transition: all 200ms ease;
+}
+
+#workspaces button:hover {
+    background: @surface0;
+    color: @text;
+}
+
+#workspaces button.active {
+    background: linear-gradient(135deg, @mauve, @blue);
+    color: @crust;
+}
+
+#workspaces button.urgent {
+    background: @red;
+    color: @crust;
+}
+
+/* states */
+#custom-gpu.idle  { color: @muted; }
+#custom-gpu.error { color: @red; border-color: @red; }
+
+#network.disconnected,
+#pulseaudio.muted,
+#pulseaudio.microphone.source-muted {
+    color: @red;
+    border-color: @red;
+}
+
+#bluetooth.off,
+#bluetooth.disabled  { color: @muted; }
+#bluetooth.connected { color: #b4befe; border-color: #b4befe; }
+
+#battery.charging,
+#battery.plugged { color: #94e2d5; border-color: #94e2d5; }
+#battery.warning { color: #f9e2af; border-color: #f9e2af; }
+#battery.critical:not(.charging) { color: @red; border-color: @red; }
+
+#custom-power:hover {
+    background: @red;
+    color: @crust;
+    border-color: @red;
+}
+
+tooltip {
+    background: @crust;
+    color: @text;
+    border: 1px solid @surface1;
+    border-radius: 10px;
+}
+
+tooltip label { color: @text; padding: 4px; }
+
+/* left side: two separate bars instead of one */
+.modules-left {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+#main,
+#metrics {
+    background: @base;
+    border: 1px solid @surface0;
+    border-radius: 12px;
+    padding: 0 3px;
+    margin: 0 6px 0 0;
+}
