@@ -89,8 +89,15 @@
   services.udev.packages = [ pkgs.brightnessctl ];
   services.udisks2.enable = true;
   services.gvfs.enable = true;
-  services.power-profiles-daemon.enable = true;
 
+  services.tlp = {
+    enable = true;
+    settings = {
+      START_CHARGE_THRESH_BAT0 = 0;
+      STOP_CHARGE_THRESH_BAT0 = 1;
+    };
+  };
+  
   services.logind.settings.Login = {
     HandleLidSwitch = "suspend";
     HandleLidSwitchDocked = "ignore";
@@ -132,9 +139,10 @@
     brave-origin
     mpv
     micro
+    vscode
     git
     gram
     curl
-    fastfetch.minimal
+    microfetch
   ];
 }
